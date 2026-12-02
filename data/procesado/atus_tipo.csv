@@ -1,0 +1,372 @@
+cve,tipo,accidentes,muertos
+1,Colisión con vehículo,1805,15
+1,Atropellamiento,137,8
+1,Colisión con animal,13,0
+1,Colisión con objeto fijo,1176,17
+1,Volcadura,137,3
+1,Caída de pasajero,6,0
+1,Salida del camino,170,6
+1,Incendio,2,0
+1,Colisión con ferrocarril,9,0
+1,Colisión con motocicleta,725,21
+1,Colisión con ciclista,67,6
+1,Otro,25,1
+2,Colisión con vehículo,8307,42
+2,Atropellamiento,557,45
+2,Colisión con animal,3,0
+2,Colisión con objeto fijo,1768,7
+2,Volcadura,301,7
+2,Caída de pasajero,9,0
+2,Salida del camino,221,3
+2,Incendio,3,0
+2,Colisión con ferrocarril,2,0
+2,Colisión con motocicleta,553,9
+2,Colisión con ciclista,86,1
+2,Otro,83,1
+3,Colisión con vehículo,4402,12
+3,Atropellamiento,131,12
+3,Colisión con animal,13,0
+3,Colisión con objeto fijo,579,10
+3,Volcadura,121,10
+3,Caída de pasajero,80,3
+3,Salida del camino,99,1
+3,Incendio,6,0
+3,Colisión con motocicleta,757,3
+3,Colisión con ciclista,48,1
+3,Otro,12,1
+4,Colisión con vehículo,1928,4
+4,Atropellamiento,44,6
+4,Colisión con animal,3,0
+4,Colisión con objeto fijo,299,7
+4,Volcadura,49,4
+4,Caída de pasajero,3,0
+4,Salida del camino,66,10
+4,Incendio,1,0
+4,Colisión con motocicleta,1326,10
+4,Colisión con ciclista,33,0
+4,Otro,29,0
+5,Colisión con vehículo,7056,17
+5,Atropellamiento,298,24
+5,Colisión con animal,14,0
+5,Colisión con objeto fijo,1201,12
+5,Volcadura,170,12
+5,Caída de pasajero,20,1
+5,Salida del camino,35,2
+5,Colisión con ferrocarril,6,0
+5,Colisión con motocicleta,1661,16
+5,Colisión con ciclista,143,3
+5,Otro,23,0
+6,Colisión con vehículo,3412,4
+6,Atropellamiento,138,4
+6,Colisión con animal,45,0
+6,Colisión con objeto fijo,450,5
+6,Volcadura,199,4
+6,Caída de pasajero,64,1
+6,Salida del camino,203,3
+6,Incendio,3,0
+6,Colisión con ferrocarril,26,0
+6,Colisión con motocicleta,1713,13
+6,Colisión con ciclista,243,3
+6,Otro,105,2
+7,Colisión con vehículo,1842,9
+7,Atropellamiento,85,16
+7,Colisión con animal,3,0
+7,Colisión con objeto fijo,290,20
+7,Volcadura,63,3
+7,Caída de pasajero,1,0
+7,Salida del camino,176,17
+7,Incendio,3,0
+7,Colisión con motocicleta,761,25
+7,Colisión con ciclista,29,6
+8,Colisión con vehículo,19739,61
+8,Atropellamiento,1004,80
+8,Colisión con animal,72,0
+8,Colisión con objeto fijo,2064,21
+8,Volcadura,665,44
+8,Caída de pasajero,96,5
+8,Salida del camino,287,6
+8,Incendio,5,0
+8,Colisión con ferrocarril,18,5
+8,Colisión con motocicleta,2363,30
+8,Colisión con ciclista,171,5
+8,Otro,262,2
+9,Colisión con vehículo,3780,26
+9,Atropellamiento,768,123
+9,Colisión con animal,2,0
+9,Colisión con objeto fijo,736,27
+9,Volcadura,41,12
+9,Caída de pasajero,29,3
+9,Salida del camino,4,3
+9,Colisión con motocicleta,1162,87
+9,Colisión con ciclista,103,7
+9,Otro,30,2
+10,Colisión con vehículo,6470,39
+10,Atropellamiento,291,24
+10,Colisión con animal,64,2
+10,Colisión con objeto fijo,1204,12
+10,Volcadura,375,21
+10,Caída de pasajero,64,5
+10,Salida del camino,244,6
+10,Incendio,4,0
+10,Colisión con ferrocarril,10,2
+10,Colisión con motocicleta,1926,9
+10,Colisión con ciclista,208,14
+10,Otro,54,2
+11,Colisión con vehículo,7736,12
+11,Atropellamiento,599,19
+11,Colisión con animal,25,1
+11,Colisión con objeto fijo,2776,58
+11,Volcadura,1189,37
+11,Caída de pasajero,312,0
+11,Salida del camino,331,2
+11,Incendio,10,0
+11,Colisión con ferrocarril,27,1
+11,Colisión con motocicleta,5082,47
+11,Colisión con ciclista,431,16
+11,Otro,48,0
+12,Colisión con vehículo,3512,12
+12,Atropellamiento,303,12
+12,Colisión con animal,39,1
+12,Colisión con objeto fijo,630,9
+12,Volcadura,744,23
+12,Caída de pasajero,7,0
+12,Salida del camino,378,9
+12,Incendio,17,0
+12,Colisión con motocicleta,1555,15
+12,Colisión con ciclista,30,2
+12,Otro,19,0
+13,Colisión con vehículo,3473,13
+13,Atropellamiento,128,7
+13,Colisión con animal,3,0
+13,Colisión con objeto fijo,630,4
+13,Volcadura,292,13
+13,Caída de pasajero,16,2
+13,Salida del camino,303,5
+13,Incendio,4,0
+13,Colisión con ferrocarril,1,0
+13,Colisión con motocicleta,652,9
+13,Colisión con ciclista,29,1
+13,Otro,42,1
+14,Colisión con vehículo,9844,82
+14,Atropellamiento,435,76
+14,Colisión con animal,49,2
+14,Colisión con objeto fijo,1669,26
+14,Volcadura,856,45
+14,Caída de pasajero,263,26
+14,Salida del camino,238,6
+14,Incendio,33,0
+14,Colisión con ferrocarril,18,1
+14,Colisión con motocicleta,4073,104
+14,Colisión con ciclista,248,8
+14,Otro,230,7
+15,Colisión con vehículo,11930,105
+15,Atropellamiento,549,48
+15,Colisión con animal,9,0
+15,Colisión con objeto fijo,2341,109
+15,Volcadura,1277,102
+15,Caída de pasajero,169,4
+15,Salida del camino,570,9
+15,Incendio,36,1
+15,Colisión con ferrocarril,12,0
+15,Colisión con motocicleta,3320,77
+15,Colisión con ciclista,184,5
+15,Otro,288,2
+16,Colisión con vehículo,7626,64
+16,Atropellamiento,443,30
+16,Colisión con animal,82,9
+16,Colisión con objeto fijo,1860,39
+16,Volcadura,1496,51
+16,Caída de pasajero,36,3
+16,Salida del camino,684,19
+16,Incendio,18,0
+16,Colisión con ferrocarril,9,6
+16,Colisión con motocicleta,3431,70
+16,Colisión con ciclista,135,3
+16,Otro,45,1
+17,Colisión con vehículo,3354,8
+17,Atropellamiento,293,8
+17,Colisión con animal,51,0
+17,Colisión con objeto fijo,1080,8
+17,Volcadura,881,13
+17,Caída de pasajero,41,0
+17,Salida del camino,632,13
+17,Incendio,14,0
+17,Colisión con motocicleta,2350,20
+17,Colisión con ciclista,73,0
+17,Otro,17,0
+18,Colisión con vehículo,824,3
+18,Atropellamiento,92,8
+18,Colisión con animal,55,0
+18,Colisión con objeto fijo,270,2
+18,Volcadura,228,8
+18,Caída de pasajero,40,1
+18,Salida del camino,263,7
+18,Incendio,4,0
+18,Colisión con ferrocarril,2,0
+18,Colisión con motocicleta,847,21
+18,Colisión con ciclista,39,3
+18,Otro,17,2
+19,Colisión con vehículo,55607,34
+19,Atropellamiento,1619,86
+19,Colisión con animal,47,0
+19,Colisión con objeto fijo,8677,51
+19,Volcadura,1026,15
+19,Caída de pasajero,246,3
+19,Salida del camino,1075,13
+19,Incendio,140,0
+19,Colisión con ferrocarril,79,5
+19,Colisión con motocicleta,6266,35
+19,Colisión con ciclista,311,2
+19,Otro,1117,4
+20,Colisión con vehículo,2001,16
+20,Atropellamiento,186,13
+20,Colisión con animal,11,0
+20,Colisión con objeto fijo,647,9
+20,Volcadura,223,22
+20,Caída de pasajero,39,2
+20,Salida del camino,216,8
+20,Incendio,7,0
+20,Colisión con ferrocarril,2,0
+20,Colisión con motocicleta,1379,33
+20,Colisión con ciclista,48,1
+20,Otro,66,0
+21,Colisión con vehículo,8258,48
+21,Atropellamiento,440,35
+21,Colisión con animal,12,2
+21,Colisión con objeto fijo,1193,32
+21,Volcadura,363,22
+21,Caída de pasajero,78,2
+21,Salida del camino,937,60
+21,Incendio,10,0
+21,Colisión con ferrocarril,1,0
+21,Colisión con motocicleta,1461,63
+21,Colisión con ciclista,95,3
+21,Otro,72,2
+22,Colisión con vehículo,4063,35
+22,Atropellamiento,288,23
+22,Colisión con animal,50,2
+22,Colisión con objeto fijo,2321,28
+22,Volcadura,273,21
+22,Caída de pasajero,156,3
+22,Salida del camino,570,20
+22,Incendio,12,0
+22,Colisión con ferrocarril,16,8
+22,Colisión con motocicleta,970,22
+22,Colisión con ciclista,107,3
+22,Otro,43,2
+23,Colisión con vehículo,2822,15
+23,Atropellamiento,204,7
+23,Colisión con animal,3,0
+23,Colisión con objeto fijo,727,9
+23,Volcadura,196,10
+23,Caída de pasajero,23,0
+23,Salida del camino,192,6
+23,Incendio,14,0
+23,Colisión con motocicleta,2722,30
+23,Colisión con ciclista,154,7
+23,Otro,24,2
+24,Colisión con vehículo,3858,19
+24,Atropellamiento,131,14
+24,Colisión con animal,11,2
+24,Colisión con objeto fijo,988,24
+24,Volcadura,161,17
+24,Caída de pasajero,21,0
+24,Salida del camino,167,5
+24,Incendio,2,0
+24,Colisión con ferrocarril,8,0
+24,Colisión con motocicleta,1267,23
+24,Colisión con ciclista,84,5
+24,Otro,33,0
+25,Colisión con vehículo,2283,28
+25,Atropellamiento,289,34
+25,Colisión con animal,38,7
+25,Colisión con objeto fijo,672,25
+25,Volcadura,185,9
+25,Caída de pasajero,30,6
+25,Salida del camino,232,56
+25,Incendio,2,0
+25,Colisión con ferrocarril,11,4
+25,Colisión con motocicleta,1912,61
+25,Colisión con ciclista,90,10
+25,Otro,43,3
+26,Colisión con vehículo,17622,38
+26,Atropellamiento,720,45
+26,Colisión con animal,65,0
+26,Colisión con objeto fijo,1973,24
+26,Volcadura,599,28
+26,Caída de pasajero,241,4
+26,Salida del camino,392,16
+26,Incendio,10,0
+26,Colisión con ferrocarril,10,0
+26,Colisión con motocicleta,2786,40
+26,Colisión con ciclista,336,8
+26,Otro,45,0
+27,Colisión con vehículo,1104,9
+27,Atropellamiento,37,4
+27,Colisión con animal,3,0
+27,Colisión con objeto fijo,353,3
+27,Volcadura,22,0
+27,Caída de pasajero,1,0
+27,Salida del camino,229,2
+27,Incendio,3,0
+27,Colisión con motocicleta,762,12
+27,Colisión con ciclista,27,6
+28,Colisión con vehículo,9108,30
+28,Atropellamiento,246,23
+28,Colisión con animal,14,0
+28,Colisión con objeto fijo,1792,25
+28,Volcadura,256,9
+28,Caída de pasajero,10,0
+28,Salida del camino,307,6
+28,Incendio,72,0
+28,Colisión con ferrocarril,12,0
+28,Colisión con motocicleta,1381,18
+28,Colisión con ciclista,118,3
+28,Otro,74,5
+29,Colisión con vehículo,950,23
+29,Atropellamiento,69,7
+29,Colisión con animal,5,0
+29,Colisión con objeto fijo,262,6
+29,Volcadura,118,4
+29,Caída de pasajero,1,0
+29,Salida del camino,111,5
+29,Incendio,6,0
+29,Colisión con ferrocarril,4,0
+29,Colisión con motocicleta,239,11
+29,Colisión con ciclista,10,0
+29,Otro,30,1
+30,Colisión con vehículo,6678,7
+30,Atropellamiento,254,7
+30,Colisión con animal,7,0
+30,Colisión con objeto fijo,902,5
+30,Volcadura,126,9
+30,Caída de pasajero,13,0
+30,Salida del camino,262,16
+30,Incendio,9,0
+30,Colisión con ferrocarril,5,1
+30,Colisión con motocicleta,2343,24
+30,Colisión con ciclista,49,1
+30,Otro,25,1
+31,Colisión con vehículo,2273,7
+31,Atropellamiento,200,5
+31,Colisión con animal,58,0
+31,Colisión con objeto fijo,1086,11
+31,Volcadura,560,9
+31,Caída de pasajero,25,0
+31,Salida del camino,309,8
+31,Incendio,4,0
+31,Colisión con motocicleta,3649,26
+31,Colisión con ciclista,279,4
+31,Otro,3,0
+32,Colisión con vehículo,1053,12
+32,Atropellamiento,74,8
+32,Colisión con animal,15,1
+32,Colisión con objeto fijo,503,8
+32,Volcadura,179,21
+32,Caída de pasajero,13,3
+32,Salida del camino,164,18
+32,Incendio,1,0
+32,Colisión con ferrocarril,4,1
+32,Colisión con motocicleta,475,9
+32,Colisión con ciclista,25,2
+32,Otro,30,2

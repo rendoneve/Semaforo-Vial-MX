@@ -1,14 +1,13 @@
 """
-Trabajo Final Integral – ISOF CLASS
-Categoría: Movilidad (datos.gob.mx)
-Dataset: Accidentes de tránsito por mes (SICT), desagregado por entidad federativa.
+SemáforoVial MX 2.0 – Entrenamiento del modelo
 
-Problema: predecir si un mes será CRÍTICO en mortalidad vial para un estado
-(10 o más personas fallecidas), a partir de los accidentes, daños y heridos
-registrados, para priorizar operativos de seguridad vial.
+Objetivo (y): mes_critico = 1 si el estado registró 10 o más muertes en el mes (SICT).
+Entradas (X): 7 variables SICT del mes + 9 variables del perfil de accidentes INEGI ATUS
+              del mismo estado y mes.
 
-Ejecutar:  python entrenar_modelo.py
-Genera:    modelo/modelo_accidentes.pkl  y  data/accidentes_limpio.csv
+Ejecutar:  python preparar_datos.py   (solo la primera vez o si cambian los datos)
+           python entrenar_modelo.py
+Genera:    modelo/modelo_accidentes.pkl
 """
 from pathlib import Path
 import json
@@ -21,115 +20,90 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
 
 BASE = Path(__file__).parent
-RUTA_CSV = BASE / "data" / "accidentes_mes.csv"
-RUTA_LIMPIO = BASE / "data" / "accidentes_limpio.csv"
+RUTA_DATOS = BASE / "data" / "procesado" / "dataset_estado_mes.csv"
 RUTA_MODELO = BASE / "modelo" / "modelo_accidentes.pkl"
 
-UMBRAL_CRITICO = 10  # muertes en el mes para considerarlo "crítico"
-MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
-         "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
-MESES_VACACIONES = [3, 4, 7, 8, 12]  # Semana Santa, verano y fin de año
-FEATURES = ["accidentes", "danios_materiales_millones", "heridos", "mes_num",
-            "vacaciones", "costo_promedio_accidente", "heridos_por_accidente"]
+UMBRAL_CRITICO = 10
 TARGET = "mes_critico"
 
+FEATURES_SICT = ["accidentes", "danios_materiales_millones", "heridos", "mes_num", "vacaciones",
+                 "costo_promedio_accidente", "heridos_por_accidente"]
+FEATURES_ATUS = ["atus_accidentes", "atus_pct_moto", "atus_pct_atropello", "atus_pct_alcohol",
+                 "atus_pct_noche", "atus_pct_finde", "atus_pct_suburbana",
+                 "atus_pct_salida_camino", "atus_pct_sin_cinturon"]
+FEATURES = FEATURES_SICT + FEATURES_ATUS
 
-def cargar_y_limpiar(ruta: Path = RUTA_CSV) -> pd.DataFrame:
-    """Carga el CSV oficial y aplica la limpieza con pandas."""
-    try:
-        df = pd.read_csv(ruta, encoding="utf-8")
-    except UnicodeDecodeError:
-        df = pd.read_csv(ruta, encoding="latin-1")
+ETIQUETAS = {
+    "accidentes": "Accidentes (SICT)", "danios_materiales_millones": "Daños materiales",
+    "heridos": "Heridos", "mes_num": "Mes", "vacaciones": "Temporada vacacional",
+    "costo_promedio_accidente": "Costo por accidente", "heridos_por_accidente": "Heridos por accidente",
+    "atus_accidentes": "Accidentes urbanos (ATUS)", "atus_pct_moto": "% con motocicleta",
+    "atus_pct_atropello": "% atropellamientos", "atus_pct_alcohol": "% con aliento alcohólico",
+    "atus_pct_noche": "% nocturnos", "atus_pct_finde": "% en fin de semana",
+    "atus_pct_suburbana": "% en zona suburbana", "atus_pct_salida_camino": "% volcadura/salida del camino",
+    "atus_pct_sin_cinturon": "% sin cinturón",
+}
 
-    # 1. Nombres de columnas y texto homogéneos
-    df.columns = df.columns.str.strip().str.lower()
-    df["entidad_federativa"] = df["entidad_federativa"].str.strip().str.title()
-    df["mes"] = df["mes"].str.strip().str.lower()
 
-    # 2. Corregir nombres de estados para mostrarlos bien
-    df["entidad_federativa"] = df["entidad_federativa"].replace({
-        "Ciudad De Mexico": "Ciudad de México",
-        "Estado Mexico": "Estado de México",
-        "Michoacan": "Michoacán",
-        "Nuevo Leon": "Nuevo León",
-        "Queretaro": "Querétaro",
-        "San Luis Potosi": "San Luis Potosí",
-        "Yucatan": "Yucatán",
-    })
+def nuevo_modelo() -> RandomForestClassifier:
+    return RandomForestClassifier(n_estimators=300, max_depth=8, random_state=42)
 
-    # 3. Tipos numéricos, nulos, duplicados y valores inválidos
-    numericas = ["accidentes", "danios_materiales_millones", "heridos", "muertos"]
-    for c in numericas:
-        df[c] = pd.to_numeric(df[c], errors="coerce")
-    df = df.dropna(subset=numericas + ["entidad_federativa", "mes"])
-    df = df.drop_duplicates()
-    df = df[(df[numericas] >= 0).all(axis=1)]
-    df = df[df["accidentes"] > 0]  # evita dividir entre cero
-    df = df[df["mes"].isin(MESES)]
 
-    # 4. Ingeniería de variables
-    df["mes_num"] = df["mes"].map({m: i + 1 for i, m in enumerate(MESES)})
-    df["vacaciones"] = df["mes_num"].isin(MESES_VACACIONES).astype(int)
-    df["costo_promedio_accidente"] = df["danios_materiales_millones"] / df["accidentes"]
-    df["heridos_por_accidente"] = df["heridos"] / df["accidentes"]
-
-    # 5. Variable objetivo (y)
-    df[TARGET] = (df["muertos"] >= UMBRAL_CRITICO).astype(int)
-    return df.reset_index(drop=True)
+def evaluar(df: pd.DataFrame, columnas: list[str]) -> dict:
+    X, y = df[columnas], df[TARGET]
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    cv_scores = cross_val_score(nuevo_modelo(), X, y, cv=cv, scoring="accuracy")
+    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+    m = nuevo_modelo().fit(X_tr, y_tr)
+    y_pred = m.predict(X_te)
+    return {"accuracy_test": float(accuracy_score(y_te, y_pred)),
+            "accuracy_cv_media": float(cv_scores.mean()), "accuracy_cv_std": float(cv_scores.std()),
+            "linea_base": float(max(y_te.mean(), 1 - y_te.mean())),
+            "matriz_confusion": confusion_matrix(y_te, y_pred).tolist(),
+            "reporte": classification_report(y_te, y_pred, target_names=["No crítico", "Crítico"],
+                                             output_dict=True)}
 
 
 def entrenar(df: pd.DataFrame, verbose: bool = True) -> dict:
-    X, y = df[FEATURES], df[TARGET]
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, stratify=y, random_state=42)
+    version_1 = evaluar(df, FEATURES_SICT)   # modelo anterior (solo SICT) para comparar
+    version_2 = evaluar(df, FEATURES)        # modelo nuevo (SICT + ATUS)
 
-    modelo = RandomForestClassifier(
-        n_estimators=300, max_depth=8, random_state=42)
-
-    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-    cv_scores = cross_val_score(modelo, X, y, cv=cv, scoring="accuracy")
-
-    modelo.fit(X_train, y_train)
-    y_pred = modelo.predict(X_test)
-    acc = accuracy_score(y_test, y_pred)
-    linea_base = max(y_test.mean(), 1 - y_test.mean())
-
-    # Modelo final reentrenado con todos los datos para la app
-    modelo.fit(X, y)
-
+    modelo = nuevo_modelo().fit(df[FEATURES], df[TARGET])  # final, con todos los datos
     paquete = {
         "modelo": modelo,
         "features": FEATURES,
+        "etiquetas": ETIQUETAS,
         "umbral_critico": UMBRAL_CRITICO,
-        "meses": MESES,
-        "meses_vacaciones": MESES_VACACIONES,
-        "metricas": {
-            "accuracy_test": round(float(acc), 4),
-            "accuracy_cv_media": round(float(cv_scores.mean()), 4),
-            "accuracy_cv_std": round(float(cv_scores.std()), 4),
-            "linea_base": round(float(linea_base), 4),
-            "matriz_confusion": confusion_matrix(y_test, y_pred).tolist(),
-            "n_registros": int(len(df)),
-            "pct_meses_criticos": round(float(y.mean()), 4),
+        "metricas": {k: (round(v, 4) if isinstance(v, float) else v)
+                     for k, v in version_2.items() if k != "reporte"},
+        "recall_critico": round(version_2["reporte"]["Crítico"]["recall"], 4),
+        "comparacion": {
+            "v1_solo_sict": {"cv": round(version_1["accuracy_cv_media"], 4),
+                             "test": round(version_1["accuracy_test"], 4), "variables": len(FEATURES_SICT)},
+            "v2_sict_atus": {"cv": round(version_2["accuracy_cv_media"], 4),
+                             "test": round(version_2["accuracy_test"], 4), "variables": len(FEATURES)},
         },
         "importancias": dict(zip(FEATURES, np.round(modelo.feature_importances_, 4).tolist())),
+        "n_registros": int(len(df)),
+        "pct_meses_criticos": round(float(df[TARGET].mean()), 4),
     }
-
     if verbose:
-        print(f"Registros: {len(df)} | meses críticos: {y.mean():.1%}")
-        print(f"Accuracy (test 20%):        {acc:.2%}")
-        print(f"Accuracy (validación 5-fold): {cv_scores.mean():.2%} ± {cv_scores.std():.2%}")
-        print(f"Línea base (siempre 'no crítico'): {linea_base:.2%}")
-        print("Matriz de confusión [[VN, FP], [FN, VP]]:", paquete["metricas"]["matriz_confusion"])
-        print(classification_report(y_test, y_pred, target_names=["No crítico", "Crítico"]))
-        print("Importancia de variables:", json.dumps(paquete["importancias"], indent=2))
+        m = paquete["metricas"]
+        print(f"Registros: {len(df)} | meses críticos: {df[TARGET].mean():.1%}")
+        print(f"v1 (solo SICT, {len(FEATURES_SICT)} var.): CV {version_1['accuracy_cv_media']:.2%} | "
+              f"prueba {version_1['accuracy_test']:.2%}")
+        print(f"v2 (SICT + ATUS, {len(FEATURES)} var.): CV {m['accuracy_cv_media']:.2%} ± "
+              f"{m['accuracy_cv_std']:.2%} | prueba {m['accuracy_test']:.2%}")
+        print(f"Línea base: {m['linea_base']:.2%} | Matriz de confusión: {m['matriz_confusion']}")
+        print("Importancia:", json.dumps(paquete["importancias"], indent=2))
     return paquete
 
 
 if __name__ == "__main__":
-    df = cargar_y_limpiar()
-    df.to_csv(RUTA_LIMPIO, index=False, encoding="utf-8")
-    paquete = entrenar(df)
+    if not RUTA_DATOS.exists():
+        raise SystemExit("Primero ejecuta: python preparar_datos.py")
+    datos = pd.read_csv(RUTA_DATOS)
+    paquete = entrenar(datos)
     RUTA_MODELO.parent.mkdir(exist_ok=True)
     joblib.dump(paquete, RUTA_MODELO)
     print(f"\nModelo guardado en {RUTA_MODELO}")

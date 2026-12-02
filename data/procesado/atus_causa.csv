@@ -1,0 +1,159 @@
+cve,causa,accidentes
+1,Conductor,4151
+1,Peatón o pasajero,58
+1,Falla del vehículo,36
+1,Mala condición del camino,23
+1,Otra,4
+2,Conductor,11620
+2,Peatón o pasajero,109
+2,Falla del vehículo,60
+2,Mala condición del camino,85
+2,Otra,19
+3,Conductor,6120
+3,Peatón o pasajero,35
+3,Falla del vehículo,80
+3,Mala condición del camino,5
+3,Otra,8
+4,Conductor,3731
+4,Peatón o pasajero,11
+4,Falla del vehículo,24
+4,Mala condición del camino,12
+4,Otra,3
+5,Conductor,10315
+5,Peatón o pasajero,145
+5,Falla del vehículo,99
+5,Mala condición del camino,59
+5,Otra,9
+6,Conductor,6430
+6,Peatón o pasajero,51
+6,Falla del vehículo,50
+6,Mala condición del camino,51
+6,Otra,19
+7,Conductor,3210
+7,Peatón o pasajero,16
+7,Falla del vehículo,17
+7,Mala condición del camino,8
+7,Otra,2
+8,Conductor,24983
+8,Peatón o pasajero,159
+8,Falla del vehículo,174
+8,Mala condición del camino,216
+8,Otra,1214
+9,Conductor,6560
+9,Peatón o pasajero,74
+9,Falla del vehículo,6
+9,Mala condición del camino,9
+9,Otra,6
+10,Conductor,10653
+10,Peatón o pasajero,93
+10,Falla del vehículo,85
+10,Mala condición del camino,38
+10,Otra,45
+11,Conductor,18197
+11,Peatón o pasajero,46
+11,Falla del vehículo,107
+11,Mala condición del camino,109
+11,Otra,107
+12,Conductor,7048
+12,Peatón o pasajero,32
+12,Falla del vehículo,95
+12,Mala condición del camino,57
+12,Otra,2
+13,Conductor,5374
+13,Peatón o pasajero,32
+13,Falla del vehículo,72
+13,Mala condición del camino,66
+13,Otra,29
+14,Conductor,16940
+14,Peatón o pasajero,50
+14,Falla del vehículo,281
+14,Mala condición del camino,210
+14,Otra,475
+15,Conductor,19694
+15,Peatón o pasajero,176
+15,Falla del vehículo,414
+15,Mala condición del camino,317
+15,Otra,84
+16,Conductor,14905
+16,Peatón o pasajero,135
+16,Falla del vehículo,307
+16,Mala condición del camino,341
+16,Otra,177
+17,Conductor,7952
+17,Peatón o pasajero,106
+17,Falla del vehículo,334
+17,Mala condición del camino,376
+17,Otra,18
+18,Conductor,2437
+18,Peatón o pasajero,44
+18,Falla del vehículo,85
+18,Mala condición del camino,74
+18,Otra,41
+19,Conductor,73591
+19,Peatón o pasajero,82
+19,Falla del vehículo,299
+19,Mala condición del camino,2092
+19,Otra,146
+20,Conductor,4685
+20,Peatón o pasajero,37
+20,Falla del vehículo,58
+20,Mala condición del camino,20
+20,Otra,25
+21,Conductor,12826
+21,Peatón o pasajero,33
+21,Falla del vehículo,43
+21,Mala condición del camino,12
+21,Otra,6
+22,Conductor,8447
+22,Peatón o pasajero,102
+22,Falla del vehículo,232
+22,Mala condición del camino,68
+22,Otra,20
+23,Conductor,5570
+23,Peatón o pasajero,102
+23,Falla del vehículo,188
+23,Mala condición del camino,1206
+23,Otra,15
+24,Conductor,6626
+24,Peatón o pasajero,40
+24,Falla del vehículo,20
+24,Mala condición del camino,38
+24,Otra,7
+25,Conductor,5700
+25,Peatón o pasajero,26
+25,Falla del vehículo,25
+25,Mala condición del camino,27
+25,Otra,9
+26,Conductor,24176
+26,Peatón o pasajero,251
+26,Falla del vehículo,215
+26,Mala condición del camino,123
+26,Otra,34
+27,Conductor,2537
+27,Peatón o pasajero,2
+27,Falla del vehículo,2
+28,Conductor,13054
+28,Peatón o pasajero,47
+28,Falla del vehículo,204
+28,Mala condición del camino,62
+28,Otra,23
+29,Conductor,1755
+29,Peatón o pasajero,10
+29,Falla del vehículo,18
+29,Mala condición del camino,9
+29,Otra,13
+30,Conductor,10425
+30,Peatón o pasajero,56
+30,Falla del vehículo,160
+30,Mala condición del camino,19
+30,Otra,13
+31,Conductor,7889
+31,Peatón o pasajero,83
+31,Falla del vehículo,162
+31,Mala condición del camino,250
+31,Otra,62
+32,Conductor,2450
+32,Peatón o pasajero,47
+32,Falla del vehículo,26
+32,Mala condición del camino,9
+32,Otra,4
