@@ -58,6 +58,12 @@ h1, h2, h3 {letter-spacing: .2px;}
 .factor .mark {position:absolute; top:-4px; width:3px; height:16px; background:#C9D3E6;}
 .factor .f2 {color:#9FB0CF; font-size:.82rem; margin-top:6px;}
 .nota {color:#8A94A8; font-size:.82rem;}
+.acerca-box {background:#17233F; border:1px solid #26365C; border-radius:16px; padding:20px 22px;}
+.acerca-box h4 {margin:0 0 10px; color:#fff;}
+.acerca-box ul {margin:0 0 14px 0; padding-left:20px; color:#DCE3F1;}
+.acerca-box p {margin:4px 0; color:#DCE3F1;}
+.pie {border-top:1px solid #26365C; margin-top:28px; padding-top:14px; color:#8A94A8; font-size:.8rem;}
+.pie a {color:#9FB0CF;}
 div[data-testid="stTabs"] button p {font-size:1rem; font-weight:600;}
 </style>
 """, unsafe_allow_html=True)
@@ -181,7 +187,7 @@ c4.markdown(kpi("Prioridad nacional", f"#{lugar_prio}", "de 32 estados",
 st.write("")
 
 tabs = st.tabs(["🚦 Pronóstico", "🗺️ Mapa de riesgo", "🔍 ¿Por qué?", "🕐 ¿Cuándo?", "📊 Contexto",
-                "🎯 Prioridad nacional", "🤖 Plan con IA", "🧠 Modelo y datos"])
+                "🎯 Prioridad nacional", "🤖 Plan con IA", "🧠 Modelo y datos", "ℹ️ Acerca del proyecto"])
 
 # ====================================================================== 1. PRONÓSTICO
 with tabs[0]:
@@ -637,3 +643,62 @@ como perfil descriptivo y sus cifras no se suman a las de la SICT. Objetivo del 
 {u} o más muertes (SICT). RandomForestClassifier (300 árboles, profundidad 8), 80/20 estratificado.
 Con un solo año de datos (384 registros), las predicciones son orientativas.
 </div>""".format(u=UMBRAL), unsafe_allow_html=True)
+
+# ====================================================================== 9. ACERCA DEL PROYECTO
+INTEGRANTES = ["Evelyn Paola Rendón García", "Yuriana Cervera Mendivil"]
+CURSO = "Proyecto Final ISOF CLASS"
+DOCENTE = "Dra. Aiblis Susej Herrera Palafox"
+VERSION = "2.0"
+
+with tabs[8]:
+    st.markdown('<p style="color:#F2A93B;font-weight:700;letter-spacing:1px;margin:0">ACERCA</p>',
+                unsafe_allow_html=True)
+    st.markdown("## Acerca del proyecto")
+    izq, der = st.columns([1.6, 1])
+    with izq:
+        st.markdown("""
+**SemáforoVial MX** es una plataforma para que autoridades de movilidad, seguridad vial y
+gobiernos estatales entiendan **dónde, cuándo y por qué** ocurren las muertes por accidentes de
+tránsito en México, y qué acciones pueden reducirlas.
+
+Integra tres componentes:
+
+1. **Datos abiertos oficiales:** cinco bases de 2024 de la SICT, CONAPO (datos.gob.mx) e INEGI,
+   unidas por estado y mes.
+2. **Aprendizaje automático:** un modelo Random Forest que estima el riesgo de que un estado tenga
+   un mes crítico (10 o más muertes), un simulador de escenarios y un simulador de políticas para
+   calcular cuántas vidas se podrían salvar.
+3. **Inteligencia artificial:** planes de acción generados con Groq a partir del perfil de cada
+   estado, alineados con la Ley General de Movilidad y Seguridad Vial.
+
+Es un proyecto académico: no es un producto oficial de la SICT, CONAPO ni INEGI, ni cuenta con su aval.
+""")
+    with der:
+        lista = "".join(f"<li>{n}</li>" for n in INTEGRANTES)
+        st.markdown(f"""
+<div class="acerca-box">
+  <h4>Integrantes</h4>
+  <ul>{lista}</ul>
+  <p><b>Curso:</b> {CURSO}</p>
+  <p><b>Docente:</b> {DOCENTE}</p>
+  <p><b>Categoría:</b> Movilidad (datos.gob.mx)</p>
+  <p><b>Año de los datos:</b> 2024</p>
+  <p><b>Versión:</b> {VERSION}</p>
+</div>""", unsafe_allow_html=True)
+
+    st.markdown("### Tecnología")
+    st.markdown("Python · pandas · Streamlit · scikit-learn (Random Forest) · Plotly · "
+                "Groq (modelos de lenguaje) · datos.gob.mx · INEGI")
+    st.markdown("### Créditos de datos")
+    st.markdown("\n".join(
+        f"- Fuente: {inst}, *{base}*, {donde}. [Ver fuente]({url})"
+        for base, inst, donde, _, _, url in lg.FUENTES))
+    st.markdown("- Contornos de los estados: GeoJSON público de los estados de México (cuando hay internet).")
+
+st.markdown(f"""
+<div class="pie">
+Fuentes: SICT (Accidentes de tránsito por mes y por día de la semana; Red Federal pavimentada 2024),
+CONAPO (Población a inicio de año), INEGI (ATUS 2024), vía datos.gob.mx e inegi.org.mx.<br>
+SemáforoVial MX, versión {VERSION}. {" y ".join(INTEGRANTES)}. {CURSO} · {DOCENTE}.
+Proyecto académico; no es una publicación oficial de la SICT, CONAPO ni INEGI.
+</div>""", unsafe_allow_html=True)
